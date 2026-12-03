@@ -156,6 +156,9 @@ class Linter:
         return self._documents[key]
 
     def anchors_for(self, path):
+        # anchor lookup needs the file to exist
+        if not os.path.exists(path):
+            raise ValueError(f"file not found: {path}")
         return self.document(path).anchors
 
     def excluded(self, path, target):

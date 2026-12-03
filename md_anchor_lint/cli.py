@@ -19,6 +19,7 @@ def build_parser():
         prog="md-anchor-lint",
         description="Check Markdown files for broken relative links and broken heading anchors.",
     )
+    parser.allow_abbrev = False
     parser.add_argument(
         "paths",
         nargs="*",

@@ -87,7 +87,10 @@ def iter_visible_lines(lines):
 class Document:
     # parsed view of one Markdown file: headings, anchors, links and definitions
     def __init__(self, path):
-        self.path = path
+        self.path = os.fspath(path)
+        # an empty path is a caller mistake, not a missing document
+        if not self.path:
+            raise ValueError("document path must not be empty")
         self.headings = []
         self.html_ids = set()
         self.links = []

@@ -36,7 +36,8 @@ HTML_ID_RE = re.compile(
     r"<(?:a|span|div|p|h[1-6]|section)\b[^>]*?\b(?:id|name)\s*=\s*[\"']([^\"']+)[\"']",
     re.IGNORECASE,
 )
-INLINE_CODE_RE = re.compile(r"(`+)(.+?)\1", re.DOTALL)
+# a backslash-escaped opening backtick is text, not a code span delimiter
+INLINE_CODE_RE = re.compile(r"(?<!\\)((?:\\\\)*)(`+)(.+?)\2", re.DOTALL)
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
 
@@ -47,7 +48,7 @@ def is_markdown(path):
 
 def strip_inline_code(text):
     # links written inside `backticks` are examples, not real links
-    return INLINE_CODE_RE.sub("", text)
+    return INLINE_CODE_RE.sub(r"\1", text)
 
 
 def slugify(text):
